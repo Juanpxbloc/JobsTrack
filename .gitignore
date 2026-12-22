@@ -1,0 +1,39 @@
+# Archivos del sistema en Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Empaquetados / exportaciones locales
+*.zip
+*.crx
+*.pem
+*.crx.json
+
+# Datos o respaldos locales (por si exportas tus postulaciones)
+*.json.bak
+*.csv
+*.xlsx
+backups/
+
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs o temporales
+*.log
+*.tmp
+
+
+dist/
+.env
+.env.*
+!.env.example
+
+node_modules/
+
+*.key
+*credentials*.json
