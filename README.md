@@ -37,3 +37,16 @@ The extension follows a self-contained **Manifest V3** architecture built with v
 | **Backups** | Local JSON / CSV | Manual export and import across devices. |
 
 > **Consistency note:** Each application is stored under its own key (or routed through serialized writes in the Service Worker) to prevent race conditions and keep the status history updated live.
+
+## Local Installation & Quick Test (Developer Mode)
+
+1. Open `chrome://extensions` in your browser (or `edge://extensions` / `brave://extensions` on Edge or Brave).
+2. Enable **Developer mode** in the top-right corner.
+3. Click **Load unpacked** and select the `JobsTrack` folder (the directory containing `manifest.json`).
+4. Open any job listing on LinkedIn (or any other website), click the **JobsTrack** extension icon, save the application, and click **Open Dashboard →**.
+5. Try updating the application status from the dashboard and saving another job posting from the popup while the dashboard is open to confirm real-time syncing.
+
+## Privacy & Sharing
+
+* **No cloud storage:** Your job application data lives strictly inside your browser's local storage.
+* **Do not commit personal data:** If you share the code or fork the repo, exclude any exported CSV/JSON files containing real applications. Use an empty JSON file or dummy data for testing and demos.
