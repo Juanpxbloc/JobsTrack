@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobsTrack — Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>JobsTrack</h1>
+          <p class="subtitle">Local-first application tracker</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="liveIndicator" class="live-pill" title="Updates automatically via chrome.storage.onChanged">
+          <span class="live-dot"></span> Live
+        </span>
+        <button id="exportJsonBtn" type="button" class="btn btn-secondary">Export JSON</button>
+        <button id="exportCsvBtn" type="button" class="btn btn-secondary">Export CSV</button>
+        <label class="btn btn-secondary file-label">
+          Import JSON
+          <input id="importJsonInput" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="stats" id="statsGrid">
+      <div class="stat-card">
+        <span class="stat-label">Total Applications</span>
+        <strong id="statTotal" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active Processes</span>
+        <strong id="statActive" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Interviews</span>
+        <strong id="statInterviews" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Offers</span>
+        <strong id="statOffers" class="stat-value">0</strong>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        type="search"
+        class="search-input"
+        placeholder="Search by job title, company, or notes…"
+      />
+      <select id="statusFilter" class="filter-select">
+        <option value="all">All Statuses</option>
+      </select>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <main class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Role</th>
+              <th>Company</th>
+              <th>Platform</th>
+              <th>Status</th>
+              <th>Applied</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p class="empty-title">No applications found</p>
+        <p class="empty-subtitle">
+          Save a job from the JobsTrack popup or import a JSON backup to get started.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

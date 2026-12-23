@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobsTrack</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>JobsTrack</h1>
+      </div>
+      <span id="platformBadge" class="platform-badge">Detecting…</span>
+    </header>
+
+    <div id="duplicateBanner" class="banner banner-warning hidden" role="status">
+      This URL is already saved. Saving will update the existing entry or you can open the dashboard to edit it.
+    </div>
+
+    <div id="feedbackBanner" class="banner hidden" role="status"></div>
+
+    <form id="jobForm" class="form" novalidate>
+      <div class="field">
+        <label for="roleInput">Job Title <span class="required">*</span></label>
+        <input id="roleInput" name="role" type="text" placeholder="e.g. Senior Java Developer" required />
+      </div>
+
+      <div class="field">
+        <label for="companyInput">Company <span class="required">*</span></label>
+        <input id="companyInput" name="company" type="text" placeholder="e.g. Acme Corp" required />
+      </div>
+
+      <div class="field">
+        <label for="urlInput">Posting URL <span class="required">*</span></label>
+        <input id="urlInput" name="url" type="url" placeholder="https://..." required />
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="statusSelect">Status</label>
+          <select id="statusSelect" name="status"></select>
+        </div>
+
+        <div class="field">
+          <label for="dateInput">Date Applied</label>
+          <input id="dateInput" name="date" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notesInput">Quick Notes <span class="optional">(optional)</span></label>
+        <textarea id="notesInput" name="notes" rows="2" placeholder="Referral, salary range, key requirements…"></textarea>
+      </div>
+
+      <button id="saveBtn" type="submit" class="btn btn-primary">Save Application</button>
+    </form>
+
+    <footer class="footer">
+      <button id="openDashboardBtn" type="button" class="btn btn-ghost">
+        Open Dashboard →
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
