@@ -1,4 +1,4 @@
-# JobTrack
+# JobsTrack
 
 A **100% local browser extension (Manifest V3)** to capture, centralize, and track job applications directly inside the browser—no user accounts, authentication, or external cloud services required.
 
