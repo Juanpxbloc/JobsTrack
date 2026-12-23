@@ -177,7 +177,10 @@ function downloadFile(content, filename, mimeType) {
 }
 
 function escapeCsv(value) {
-  const str = String(value ?? "");
+  let str = String(value ?? "");
+  if (/^[\s]*[=+\-@]/u.test(str) || /^[\t\r\n]/u.test(str)) {
+    str = `'${str}`;
+  }
   return `"${str.replace(/"/g, '""')}"`;
 }
 
